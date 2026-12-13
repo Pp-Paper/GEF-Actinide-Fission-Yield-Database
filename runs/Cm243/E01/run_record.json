@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "act_20261212_Cm243_gef_E01",
+  "corpus": "gef",
+  "system": "Cm244",
+  "reaction": "Cm243(n,f)",
+  "energy": {
+    "e_inc_mev": 1,
+    "e_star_mev": 7.797320639344262,
+    "definition": "S_n + E_lab * lab_to_cm + E_target. Coefficients in targets.csv."
+  },
+  "execution": {
+    "available": true,
+    "status": "output_available",
+    "origin": "act_20261212",
+    "raw_directory": "Cm243.zip/E01/"
+  },
+  "model": {
+    "version": "2025/1.3",
+    "variant": "GEF_2025_1_3_seed_logged",
+    "executable_sha256": "5a4ee50dbcd161477fa451c5c2abb4c804c37aae71477b2b56315ea53d601694",
+    "physics_parameters": "default",
+    "physics_modified": false,
+    "build_difference": "Fixed RNG seed with logging. Parameter SHA256 9323b889276042154bcbd2f268f6709448e076435d9c1086af86d9ae31f0d520"
+  },
+  "statistics": {
+    "actual_completed_fission_pairs": 1100000,
+    "nominal_fission_pairs": 1100000,
+    "gefran_per_parent_bin": null,
+    "counter_scope": "complete_fission_pairs",
+    "million_pair_requirement_met": true
+  },
+  "random_seeds": {
+    "file": "seeds.csv",
+    "count": 1,
+    "fixed_seed": 2026202301
+  },
+  "upstream_gef": null,
+  "files": {
+    "tables": {
+      "post_ind": "runs/Cm243/E01/yields.csv.gz",
+      "pre_ind": "runs/Cm243/E01/yields_pre.csv.gz",
+      "mass": "runs/Cm243/E01/mass.csv.gz",
+      "charge": "runs/Cm243/E01/charge.csv.gz",
+      "row_provenance": null
+    },
+    "seeds": "seeds.csv",
+    "inputs": "runs/Cm243/E01/in/case.in",
+    "raw_manifest": "audit/source_hashes.csv"
+  },
+  "quality": {
+    "production_qualified": null,
+    "native_yield_normalization_pass": null,
+    "training_approved": false,
+    "limitations": [
+      "seed_logging_build",
+      "paired_MC_standard_error"
+    ]
+  },
+  "native_record": {
+    "file": null,
+    "source_sha256": "4d736656b0c869039e48760c04113365aaff596b8e52866e1f331052031909e4"
+  }
+}

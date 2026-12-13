@@ -1,0 +1,414 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "corpus",
+    "system",
+    "reaction",
+    "energy",
+    "execution",
+    "model",
+    "statistics",
+    "random_seeds",
+    "upstream_gef",
+    "files",
+    "quality",
+    "native_record"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "corpus": {
+      "const": "gef"
+    },
+    "system": {
+      "enum": [
+        "Am242",
+        "Am243",
+        "Am244",
+        "Cf250",
+        "Cf252",
+        "Cm243",
+        "Cm244",
+        "Cm245",
+        "Cm246",
+        "Cm247",
+        "Cm249",
+        "Es255",
+        "Fm256",
+        "Np238",
+        "Np239",
+        "Pa232",
+        "Pu239",
+        "Pu240",
+        "Pu241",
+        "Pu242",
+        "Pu243",
+        "Th228",
+        "Th230",
+        "Th233",
+        "U233",
+        "U234",
+        "U235",
+        "U236",
+        "U237",
+        "U238",
+        "U239"
+      ]
+    },
+    "reaction": {
+      "enum": [
+        "Th227(n,f)",
+        "Th229(n,f)",
+        "Th232(n,f)",
+        "Pa231(n,f)",
+        "U232(n,f)",
+        "U233(n,f)",
+        "U234(n,f)",
+        "U235(n,f)",
+        "U236(n,f)",
+        "U237(n,f)",
+        "U238(n,f)",
+        "Np237(n,f)",
+        "Np238(n,f)",
+        "Pu238(n,f)",
+        "Pu239(n,f)",
+        "Pu240(n,f)",
+        "Pu241(n,f)",
+        "Pu242(n,f)",
+        "Am241(n,f)",
+        "Am242m1(n,f)",
+        "Am243(n,f)",
+        "Cm242(n,f)",
+        "Cm243(n,f)",
+        "Cm244(n,f)",
+        "Cm245(n,f)",
+        "Cm246(n,f)",
+        "Cm248(n,f)",
+        "Cf249(n,f)",
+        "Cf251(n,f)",
+        "Es254(n,f)",
+        "Fm255(n,f)"
+      ]
+    },
+    "energy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "e_inc_mev",
+        "e_star_mev",
+        "definition"
+      ],
+      "properties": {
+        "e_inc_mev": {
+          "type": "number"
+        },
+        "e_star_mev": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "definition": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "status",
+        "origin",
+        "raw_directory"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "output_available",
+            "blocked"
+          ]
+        },
+        "origin": {
+          "type": "string"
+        },
+        "raw_directory": {
+          "type": "string"
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "variant",
+        "executable_sha256",
+        "physics_parameters",
+        "physics_modified",
+        "build_difference"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "executable_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "[0-9a-f]{64}"
+        },
+        "physics_parameters": {
+          "enum": [
+            "default",
+            "fymodel=1 (Brosa); ffevaporation=y (default); remaining physics parameters default"
+          ]
+        },
+        "physics_modified": {
+          "const": false
+        },
+        "build_difference": {
+          "type": "string"
+        }
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actual_completed_fission_pairs",
+        "nominal_fission_pairs",
+        "gefran_per_parent_bin",
+        "counter_scope",
+        "million_pair_requirement_met"
+      ],
+      "properties": {
+        "actual_completed_fission_pairs": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nominal_fission_pairs": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "gefran_per_parent_bin": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "counter_scope": {
+          "type": "string"
+        },
+        "million_pair_requirement_met": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "random_seeds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "count",
+        "fixed_seed"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fixed_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "upstream_gef": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "version",
+        "model_variant",
+        "raw_file",
+        "sha256",
+        "independent_fission_entrance_model"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "model_variant": {
+          "type": "string"
+        },
+        "raw_file": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "[0-9a-f]{64}"
+        },
+        "independent_fission_entrance_model": {
+          "const": false
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tables",
+        "seeds",
+        "inputs",
+        "raw_manifest"
+      ],
+      "properties": {
+        "tables": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "post_ind",
+            "pre_ind",
+            "mass",
+            "charge",
+            "row_provenance"
+          ],
+          "properties": {
+            "post_ind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pre_ind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "mass": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "charge": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "row_provenance": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "seeds": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "string"
+        },
+        "raw_manifest": {
+          "type": "string"
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "production_qualified",
+        "native_yield_normalization_pass",
+        "training_approved",
+        "limitations"
+      ],
+      "properties": {
+        "production_qualified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "native_yield_normalization_pass": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "training_approved": {
+          "const": false
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "native_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "source_sha256"
+      ],
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Task B GEF actinide run record v1"
+}

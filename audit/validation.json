@@ -1,0 +1,35 @@
+{
+  "batch": "act_20261212",
+  "version": "2025/1.3",
+  "targets": 31,
+  "runs": 1240,
+  "energy_mev": [
+    1,
+    40
+  ],
+  "step_mev": 1,
+  "distinct_seeds": 1240,
+  "total_pairs": 1364006738,
+  "min_pairs": 1099847,
+  "max_pairs": 1100282,
+  "rows": {
+    "post_ind": 851550,
+    "pre_ind": 797867,
+    "mass": 294425,
+    "charge": 117432
+  },
+  "saddle_channels": 7439,
+  "chance_rows": 5380,
+  "runs_with_NucTab_warning": 678,
+  "main_uncompressed_sha256": "e78d0aa0334f793f019438317d5fa0f34e33dea50481408e5988c2ab0b032118",
+  "exe_sha256": "5a4ee50dbcd161477fa451c5c2abb4c804c37aae71477b2b56315ea53d601694",
+  "parameter_sha256": "9323b889276042154bcbd2f268f6709448e076435d9c1086af86d9ae31f0d520",
+  "training_approved": false,
+  "checks": [
+    "Source package and post CSV hashes",
+    "All input cards, fixed log seeds, versions, case IDs and isomer flags",
+    "Fragment-pair counts, charge and mass balance",
+    "Six projections per case, paired sample errors and integrated yields",
+    "Byte-exact equality of the decompressed main CSV and the original aggregate"
+  ]
+}

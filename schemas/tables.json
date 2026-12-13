@@ -1,0 +1,364 @@
+{
+  "version": "1.0.0",
+  "encoding": "UTF-8",
+  "bom": false,
+  "delimiter": ",",
+  "line_ending": "LF",
+  "missing_value": "empty CSV cell; null in JSON",
+  "number_storage": "reported decimal strings; loader returns float64-compatible numbers",
+  "boolean_storage": "true or false",
+  "integer_storage": "base-10 integer; no decimal point",
+  "tables": {
+    "yield_long_v1": {
+      "fields": [
+        {
+          "name": "corpus",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "system",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "reaction",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "e_inc_mev",
+          "type": "number",
+          "nullable": false
+        },
+        {
+          "name": "e_star_mev",
+          "type": "number",
+          "nullable": true
+        },
+        {
+          "name": "z",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "a",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "obs",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "stage",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "nullable": false
+        },
+        {
+          "name": "err",
+          "type": "number",
+          "nullable": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "dataset",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "route",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "seeds_v1": {
+      "fields": [
+        {
+          "name": "run_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "generator",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "purpose",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "chunk",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "events",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "definition",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "output_sha256",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "run_index_v1": {
+      "fields": [
+        {
+          "name": "run_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "corpus",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "system",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "reaction",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "e_inc_mev",
+          "type": "number",
+          "nullable": false
+        },
+        {
+          "name": "e_star_mev",
+          "type": "number",
+          "nullable": false
+        },
+        {
+          "name": "available",
+          "type": "boolean",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "model_variant",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "actual_fission_pairs",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "nominal_fission_pairs",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "gefran_per_parent_bin",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "counter_scope",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "million_pair_requirement_met",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "production_qualified",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "training_approved",
+          "type": "boolean",
+          "nullable": false
+        },
+        {
+          "name": "post_ind_rows",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "all_native_rows",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "record_file",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "yields_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "yields_sha256",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "raw_directory",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "limitation",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "prefission_chances_v1": {
+      "fields": [
+        {
+          "name": "run_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "corpus",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "e_inc_mev",
+          "type": "number",
+          "nullable": false
+        },
+        {
+          "name": "source_model",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "parent_z",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "parent_a",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "p_pre_saddle",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "n_pre_saddle",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "n_saddle_scission",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "nu_pre_fission",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "neutron_only_chance",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "events",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "fraction",
+          "type": "number",
+          "nullable": false
+        },
+        {
+          "name": "fission_xs_mb",
+          "type": "number",
+          "nullable": true
+        },
+        {
+          "name": "total_fission_xs_mb",
+          "type": "number",
+          "nullable": true
+        },
+        {
+          "name": "definition",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_table",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_sha256",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    }
+  }
+}
